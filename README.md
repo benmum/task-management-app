@@ -1,59 +1,168 @@
-# FirstAngularApp
+# Task Management App -- Full-Stack Angular Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.5.
+A full-stack task management web application built with Angular
+(frontend) and Node.js/Express (backend), using Prisma ORM with SQLite
+for persistent storage.
 
-## Development server
+This project demonstrates end-to-end web application architecture, REST
+API integration, asynchronous state management, and database-backed
+persistence.
 
-To start a local development server, run:
+------------------------------------------------------------------------
 
-```bash
+## 🚀 Tech Stack
+
+### Frontend
+
+-   Angular (Standalone Components)
+-   TypeScript
+-   HTML / CSS
+-   RxJS (Observables)
+-   Angular DatePipe
+
+### Backend
+
+-   Node.js
+-   Express
+-   Prisma ORM (v7)
+-   SQLite
+-   RESTful API architecture
+
+------------------------------------------------------------------------
+
+## 🏗 Architecture Overview
+
+Angular (Client)\
+↓ HTTP\
+Express REST API\
+↓\
+Prisma ORM\
+↓\
+SQLite Database
+
+The frontend communicates with the backend via REST endpoints.\
+The backend manages database operations using Prisma and persists task
+data in SQLite.
+
+------------------------------------------------------------------------
+
+## 📌 Features
+
+-   User-specific task lists
+-   Create new tasks
+-   Delete / complete tasks
+-   Persistent database storage
+-   Reactive UI updates after async operations
+-   Date formatting with Angular DatePipe
+-   Component-based architecture
+-   Clean separation of frontend and backend logic
+
+------------------------------------------------------------------------
+
+## 🔌 API Endpoints
+
+### GET
+
+`/users/:userId/tasks`\
+Returns all tasks for a specific user.
+
+### POST
+
+`/users/:userId/tasks`\
+Creates a new task.
+
+### DELETE
+
+`/tasks/:taskId`\
+Removes a task from the database.
+
+------------------------------------------------------------------------
+
+## 📂 Project Structure
+
+task-management-app/\
+│\
+├── src/ \# Angular frontend\
+│\
+└── backend/\
+├── prisma/\
+│ ├── schema.prisma\
+│ └── migrations/\
+│\
+├── src/\
+│ └── server.js\
+│\
+├── .env\
+└── package.json
+
+------------------------------------------------------------------------
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Install Frontend Dependencies
+
+From root directory:
+
+npm install
+
+Run Angular app:
+
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Frontend runs on:\
+http://localhost:4200
 
-## Code scaffolding
+------------------------------------------------------------------------
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 2️⃣ Install Backend Dependencies
 
-```bash
-ng generate component component-name
-```
+cd backend\
+npm install
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Run Prisma migration (SQLite):
 
-```bash
-ng generate --help
-```
+npx prisma migrate dev --name init
 
-## Building
+Start backend server:
 
-To build the project run:
+node src/server.js
 
-```bash
-ng build
-```
+Backend runs on:\
+http://localhost:3000
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+------------------------------------------------------------------------
 
-## Running unit tests
+## 🧪 Development Notes
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+-   Prisma Studio can be used to inspect database contents:
 
-```bash
-ng test
-```
+npx prisma studio
 
-## Running end-to-end tests
+-   Angular HTTP calls require `.subscribe()` to execute.
+-   The application uses event-driven communication between child and
+    parent components.
+-   All HTTP logic is centralized in `TasksService`.
 
-For end-to-end (e2e) testing, run:
+------------------------------------------------------------------------
 
-```bash
-ng e2e
-```
+## 📈 What This Project Demonstrates
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+-   Full-stack application development
+-   REST API integration
+-   Database schema design
+-   Angular component architecture
+-   Debugging across frontend and backend
+-   Clean separation of concerns
+-   Practical engineering problem-solving
 
-## Additional Resources
+------------------------------------------------------------------------
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🔮 Future Improvements
+
+-   Edit task functionality
+-   Authentication / authorization
+-   Task filtering and sorting
+-   Pagination
+-   Deployment to cloud platform
+-   PostgreSQL migration
+-   Unit and integration tests
